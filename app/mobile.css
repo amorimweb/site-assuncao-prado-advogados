@@ -1,0 +1,71 @@
+/* Responsividade — Assunção e Prado Advogados */
+html, body { max-width: 100%; overflow-x: clip; }
+img { max-width: 100%; }
+.menu { color: #fff; }
+nav a { color: inherit; }
+
+@media (max-width: 760px) {
+  header { height: 68px; padding-inline: 20px; }
+  header .brand span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .menu { display: flex; min-width: 70px; min-height: 40px; padding: 0 14px; border: 1px solid #ffffff66; border-radius: 999px; z-index: 4; }
+  nav {
+    display: flex; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-18px);
+    position: fixed; z-index: 45; top: 68px; left: 0; right: 0; background: var(--ink-deep);
+    padding: 24px 20px 30px; flex-direction: column; align-items: stretch; gap: 0;
+    border-top: 1px solid #ffffff26; box-shadow: 0 30px 70px #0008;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  nav.open { visibility: visible; opacity: 1; pointer-events: auto; transform: none; }
+  nav a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #ffffff25; color: #fff; opacity: 1; }
+  nav .navCta { margin-top: 12px; padding: 15px 17px; border: 1px solid var(--accent); }
+
+  .hero { min-height: 100svh; padding: 108px 20px 68px; }
+  .hero h1 { font-size: clamp(42px, 13vw, 60px); }
+  .hero p { font-size: 15px; line-height: 1.6; }
+  .actions { align-items: flex-start; flex-direction: column; width: 100%; gap: 20px; }
+  .actions .primary { width: 100%; justify-content: space-between; box-sizing: border-box; }
+  .sideNote { display: none; }
+  .scroll { display: none; }
+
+  .marqueeTrack span { padding: 11px 0; }
+
+  .manifest { padding: 96px 20px; }
+  .manifest blockquote { font-size: clamp(30px, 9.5vw, 44px); }
+
+  .areas, .process, .contact { padding: 88px 20px; }
+  .sectionHead { grid-template-columns: 1fr; gap: 22px; margin-bottom: 44px; }
+  .sectionHead h2, .aboutCopy h2, .contact h2 { font-size: clamp(36px, 11vw, 54px); overflow-wrap: anywhere; }
+
+  .areaList article { grid-template-columns: 34px 1fr 22px; grid-template-areas: "num title arrow" "num text text"; row-gap: 6px; padding: 26px 0; min-height: auto; }
+  .areaList i { grid-area: num; }
+  .areaList h3 { grid-area: title; font-size: 22px; }
+  .areaList p { grid-area: text; }
+  .areaList article > span { grid-area: arrow; align-self: start; }
+
+  .about { grid-template-columns: 1fr; }
+  .aboutVisual { min-height: 420px; padding: 20px; }
+  .frameLine { inset: 12px; }
+  .stamp { width: 108px; height: 108px; right: 14px; bottom: -38px; font-size: 30px; }
+  .aboutCopy { padding: 100px 20px 80px; }
+  .aboutCopy li { align-items: flex-start; }
+
+  .steps { grid-template-columns: 1fr; }
+  .steps article { border-right: 0; border-bottom: 1px solid var(--soft); padding: 28px 0 !important; }
+  .steps article + article { padding-left: 0 !important; }
+  .processFoot { margin-top: 40px; }
+
+  .contact { grid-template-columns: 1fr; gap: 60px; }
+  .contact .primary { width: 100%; justify-content: space-between; box-sizing: border-box; }
+
+  footer { padding: 36px 20px; gap: 22px; flex-direction: column; align-items: flex-start; }
+  .callFloat { right: 16px; bottom: 16px; padding: 14px 18px; }
+}
+
+@media (max-width: 380px) {
+  header .brand span { max-width: 130px; font-size: 9px; }
+  .hero h1 { font-size: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav { transition: none; }
+}

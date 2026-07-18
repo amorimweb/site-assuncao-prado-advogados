@@ -1,0 +1,10 @@
+/* Este arquivo já foi o "trocador de temas" compartilhado do template.
+   Assunção e Prado Advogados agora tem composição própria (ver globals.css),
+   então este arquivo fica dedicado a pequenos ajustes de suporte ao
+   movimento/identidade específicos deste site — nada de temas alternativos. */
+
+::selection { background: var(--accent); color: var(--ink-deep); }
+
+@media (max-width: 760px) {
+  .marqueeTrack span { font-size: 10px; letter-spacing: .18em; padding: 12px 0; }
+}

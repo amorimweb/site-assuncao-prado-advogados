@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+@import './variants.css';
+
+/* Identidade própria — Assunção e Prado Advogados
+   Mármore + vinho envelhecido + dourado antigo. Composição assimétrica,
+   editorial, com movimento discreto (parallax, marquee lento, linhas
+   douradas que se desenham ao rolar). Inspirado em efeito/movimento de
+   mateuscastro-dev.vercel.app, adaptado para um tom sóbrio e elegante. */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f7f2e7; color: #241014; font-family: 'DM Sans', Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.theme-wine {
+  --ink: #3d1019;
+  --ink-deep: #24080d;
+  --accent: #c9a668;
+  --paper: #f7f2e7;
+  --soft: #e2d3bd;
+  --font: 'Playfair Display';
+}
+
+main { background: var(--paper); overflow: hidden; }
+
+/* ---------- Header ---------- */
+header {
+  height: 86px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; width: 100%; color: #fff;
+  background: color-mix(in srgb, var(--ink-deep) 46%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #ffffff26;
+  transition: background .5s ease, border-color .5s ease;
+}
+header.scrolled { background: color-mix(in srgb, var(--ink-deep) 88%, transparent); border-color: #ffffff3a; }
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand b { width: 44px; height: 44px; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-family: var(--font); font-size: 17px; }
+.brand span { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }
+nav a { opacity: .86; }
+.navCta { border: 1px solid var(--accent); color: var(--accent); padding: 11px 17px; display: flex; gap: 18px; }
+.menu { display: none; background: none; border: 0; color: inherit; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 100svh; position: relative; color: #fff; display: flex; align-items: flex-end; padding: 11rem 8vw 8vw; }
+.hero > img { position: absolute; top: -10%; left: 0; width: 100%; height: 120%; object-fit: cover; will-change: transform; }
+.veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink-deep) 92%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 66%, transparent) 46%, #0002 100%),
+    linear-gradient(0deg, #1a05088f, transparent 48%);
+}
+.heroCopy { position: relative; z-index: 2; max-width: 780px; }
+.hero small, .sectionHead span, .manifest > span, .aboutCopy > span, .contact small { letter-spacing: .22em; font-size: 11px; font-weight: 600; }
+.goldRule { display: block; height: 2px; width: 46px; background: var(--accent); margin: 20px 0 26px; transform: scaleX(0); transform-origin: left center; transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); transition-delay: .25s; }
+.reveal.seen .goldRule { transform: scaleX(1); }
+.hero h1 { font-family: var(--font); font-weight: 500; font-size: clamp(50px, 7.6vw, 108px); line-height: .95; letter-spacing: -.04em; margin: 0 0 26px; }
+.hero p { max-width: 560px; font-size: 18px; line-height: 1.65; color: #ffffffc9; }
+.actions { display: flex; align-items: center; gap: 30px; margin-top: 34px; flex-wrap: wrap; }
+.primary { background: var(--accent); color: var(--ink-deep); padding: 17px 22px; display: inline-flex; gap: 32px; align-items: center; font-size: 13px; font-weight: 600; }
+.primary.light { background: var(--accent); color: var(--ink-deep); }
+.textLink { font-size: 13px; border-bottom: 1px solid; padding-bottom: 7px; }
+.sideNote { position: absolute; right: 3vw; top: 49%; z-index: 2; writing-mode: vertical-rl; font-size: 10px; letter-spacing: .28em; color: #ffffffb0; }
+.scroll { position: absolute; right: 8vw; bottom: 3vw; z-index: 2; font-size: 10px; text-transform: uppercase; letter-spacing: .18em; color: #ffffffb0; }
+
+/* ---------- Marquee (faixa de identidade) ---------- */
+.marquee { overflow: hidden; background: var(--ink-deep); border-top: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.marqueeTrack { display: flex; width: max-content; animation: marqueeScroll 46s linear infinite; }
+.marqueeTrack span { display: flex; align-items: center; white-space: nowrap; padding: 15px 0; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee:hover .marqueeTrack { animation-play-state: paused; }
+
+/* ---------- Manifest ---------- */
+.manifest { padding: 11vw 14vw; text-align: center; }
+.manifest > span { display: block; margin-bottom: 8px; color: #7a4652; }
+.goldLine { display: block; height: 2px; width: 64px; background: var(--accent); border: 0; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.goldLine.centered { margin: 0 auto 34px; transform-origin: center; }
+.goldLine.wide { width: 100%; transform-origin: left center; }
+.reveal.seen .goldLine, .goldLine.seen { transform: scaleX(1); }
+.processFoot { margin-top: 6vw; }
+.manifest blockquote { font-family: var(--font); font-style: italic; font-size: clamp(36px, 5vw, 68px); line-height: 1.14; margin: 0; color: var(--ink); letter-spacing: -.03em; }
+
+/* ---------- Areas ---------- */
+.areas { padding: 9vw 8vw; background: var(--ink-deep); color: #fff; }
+.sectionHead { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: start; gap: 4vw; margin-bottom: 5vw; }
+.sectionHead h2, .aboutCopy h2, .contact h2 { font-family: var(--font); font-size: clamp(40px, 5.2vw, 72px); line-height: 1; margin: 0; font-weight: 500; letter-spacing: -.04em; }
+.sectionHead p { color: #ffffffa8; line-height: 1.7; margin: 0; }
+.areaList { border-top: 2px solid var(--accent); }
+.areaList article { position: relative; display: grid; grid-template-columns: 70px 1fr 1.6fr 30px; align-items: center; gap: 30px; padding: 34px 0; min-height: 130px; border-bottom: 1px solid #ffffff26; }
+.areaList i { font-style: normal; font-size: 12px; color: var(--accent); }
+.areaList h3 { font-family: var(--font); font-size: 27px; font-weight: 500; margin: 0; }
+.areaList p { max-width: 470px; color: #ffffffa4; line-height: 1.65; margin: 0; }
+.areaList article > span { justify-self: end; color: var(--accent); }
+
+/* ---------- About / Escritório ---------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; min-height: 800px; }
+.aboutVisual { position: relative; min-height: 640px; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--ink-deep); }
+.aboutVisual img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 32%; transform: scale(2.05); filter: sepia(.22) saturate(1.05) contrast(1.08) brightness(.96); }
+.frameLine { position: absolute; inset: 22px; border: 1px solid var(--accent); pointer-events: none; opacity: 0; transform: scale(1.05); transition: opacity 1.2s cubic-bezier(.16, 1, .3, 1) .15s, transform 1.4s cubic-bezier(.16, 1, .3, 1) .15s; }
+.aboutVisual.seen .frameLine { opacity: 1; transform: scale(1); }
+.stamp { position: absolute; right: -32px; bottom: 44px; width: 130px; height: 130px; background: var(--accent); color: var(--ink-deep); border-radius: 50%; display: grid; place-items: center; font-family: var(--font); font-size: 38px; }
+.stamp small { display: block; font: 8px 'DM Sans'; letter-spacing: .16em; margin-top: -32px; }
+.aboutCopy { padding: 8vw 6vw; display: flex; flex-direction: column; justify-content: center; }
+.aboutCopy > span { color: var(--accent); }
+.aboutCopy h2 { margin: 20px 0 30px; }
+.aboutCopy p { line-height: 1.85; color: #45332f; }
+.aboutCopy ul { list-style: none; padding: 0; margin: 26px 0; }
+.aboutCopy li { padding: 14px 0; border-bottom: 1px solid var(--soft); display: flex; gap: 14px; }
+.aboutCopy li b { color: var(--accent); }
+
+/* ---------- Process ---------- */
+.process { background: color-mix(in srgb, var(--soft) 46%, var(--paper)); padding: 9vw 8vw 11vw; position: relative; }
+.process .sectionHead { grid-template-columns: 1fr 3fr; margin-bottom: 5vw; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.steps article { padding: 40px 4vw 20px 0; border-right: 1px solid var(--soft); }
+.steps article + article { padding-left: 4vw; }
+.steps b { color: var(--accent); }
+.steps h3 { font-family: var(--font); font-size: 32px; margin: 40px 0 12px; }
+.steps p { line-height: 1.7; color: #5a4038; }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--ink-deep); color: #fff; padding: 9vw 8vw; display: grid; grid-template-columns: 1.25fr .75fr; gap: 9vw; }
+.contact h2 { font-size: clamp(50px, 7vw, 100px); margin: 22px 0; }
+.contactTitle p { color: #ffffffa7; max-width: 500px; line-height: 1.7; }
+.light { margin-top: 24px; }
+.contactInfo { border-top: 1px solid #ffffff40; }
+.contactInfo > div { padding: 26px 0; border-bottom: 1px solid #ffffff26; }
+.contactInfo p { line-height: 1.55; }
+.contactInfo a { color: var(--accent); font-size: 13px; }
+
+/* ---------- Footer & floating call button ---------- */
+footer { background: var(--ink-deep); color: #ffffffa7; border-top: 1px solid #ffffff25; padding: 34px 4vw; display: flex; align-items: center; justify-content: space-between; gap: 30px; font-size: 11px; }
+.callFloat { position: fixed; right: 24px; bottom: 24px; background: var(--accent); color: var(--ink-deep); padding: 15px 22px; border-radius: 100px; z-index: 60; font-size: 12px; font-weight: 700; letter-spacing: .03em; box-shadow: 0 10px 30px #0004; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity 1.05s cubic-bezier(.16, 1, .3, 1), transform 1.05s cubic-bezier(.16, 1, .3, 1); }
+.reveal.seen { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .seen { opacity: 1; transform: none; transition: none; }
+  .goldLine, .frameLine, .goldRule { transition: none; }
+  .marqueeTrack { animation: none; }
+}
